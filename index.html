@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <button class="skip-link" type="button" data-target="main">Skip to content</button>
 
   <div class="layout">
     <aside class="profile" aria-label="Profile">
@@ -28,10 +28,10 @@
 
     <main id="main">
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
+        <button class="nav-link" type="button" data-target="about">About</button>
+        <button class="nav-link" type="button" data-target="news">News</button>
+        <button class="nav-link" type="button" data-target="publications">Publications</button>
+        <button class="nav-link" type="button" data-target="experience">Experience</button>
         <a href="mailto:wpmu@sjtu.edu.cn">Contact</a>
       </nav>
       <section id="about" class="intro section">
