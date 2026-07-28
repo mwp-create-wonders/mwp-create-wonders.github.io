@@ -7,7 +7,12 @@ navToggle?.addEventListener('click', () => {
 });
 
 siteNav?.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', (event) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     siteNav.classList.remove('open');
     navToggle?.setAttribute('aria-expanded', 'false');
   });
