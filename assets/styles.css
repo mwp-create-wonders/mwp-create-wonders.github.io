@@ -60,16 +60,35 @@ a:hover { color: var(--accent); }
   background: linear-gradient(155deg, #eaf2f5 0%, #f3f7f8 55%, #edf3f5 100%);
   border-right: 1px solid var(--line);
 }
-.portrait {
-  width: min(100%, 210px);
-  height: 258px;
-  display: block;
+.portrait-frame {
+  position: relative;
+  width: min(100%, 226px);
   margin: 0 0 30px;
+  padding: 8px;
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid #cfdae0;
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(38, 58, 69, .1), inset 0 0 0 3px #f2f6f7;
+}
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 28px;
+  height: 28px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  border-radius: 0 8px 0 0;
+}
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210 / 258;
+  display: block;
   object-fit: cover;
   object-position: center 15%;
-  border: 1px solid #d9e1e5;
-  border-radius: 6px;
-  box-shadow: 0 14px 34px rgba(38, 58, 69, .1);
+  border-radius: 5px;
   filter: saturate(.92) contrast(.99);
 }
 .profile h1 {
@@ -109,7 +128,14 @@ a:hover { color: var(--accent); }
   transition: color .18s ease, border-color .18s ease, transform .18s ease;
 }
 .profile-links a:hover { color: var(--accent); border-color: #b9d3df; transform: translateY(-1px); }
-.profile-links span { margin-left: .22rem; color: var(--accent); }
+.link-logo { flex: 0 0 1rem; width: 1rem; height: 1rem; margin-right: .35rem; fill: currentColor; }
+.scholar-logo { color: #4285f4; }
+.scholar-logo path + path { fill: #2567c7; }
+.dblp-logo { color: #e34a33; }
+.orcid-logo { color: #a6ce39; }
+.orcid-logo .orcid-cutout { fill: #fff; }
+.github-logo { color: #24292f; }
+.profile-links .external-mark { margin-left: .24rem; color: var(--accent); }
 
 main {
   width: 100%;
@@ -331,13 +357,13 @@ footer { padding: 0 0 10px; color: var(--muted); font-size: .76rem; }
     position: static;
     min-height: 0;
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-columns: 156px minmax(0, 1fr);
     column-gap: 28px;
     padding: 38px clamp(28px, 6vw, 52px);
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
-  .portrait { grid-row: 1 / span 4; width: 140px; height: 174px; margin: 0; }
+  .portrait-frame { grid-row: 1 / span 4; width: 156px; margin: 0; }
   .profile h1 { align-self: end; margin-bottom: 12px; }
   .profile-details { align-self: start; }
   .profile-links { align-self: start; margin-top: 1rem; }
@@ -347,7 +373,7 @@ footer { padding: 0 0 10px; color: var(--muted); font-size: .76rem; }
 @media (max-width: 620px) {
   body { font-size: 14px; }
   .profile { display: block; padding: 30px 24px; }
-  .portrait { width: 124px; height: 154px; margin-bottom: 22px; }
+  .portrait-frame { width: 142px; margin-bottom: 22px; }
   main { padding: 0 24px 42px; }
   .site-nav { gap: 1.15rem; padding: 22px 0 17px; overflow-x: auto; scrollbar-width: none; }
   .site-nav::-webkit-scrollbar { display: none; }
