@@ -135,6 +135,8 @@ a:hover { color: var(--accent); }
 .orcid-logo { color: #a6ce39; }
 .orcid-logo .orcid-cutout { fill: #fff; }
 .github-logo { color: #24292f; }
+.email-logo { color: var(--accent); }
+.profile-links .compact-email { display: none; }
 .profile-links .external-mark { margin-left: .24rem; color: var(--accent); }
 
 main {
@@ -265,10 +267,10 @@ main {
   white-space: nowrap;
 }
 
-.publication-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.publication-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .publication {
   position: relative;
-  min-height: 198px;
+  min-height: 0;
   padding: 25px 26px 23px;
   background: rgba(255, 255, 255, .82);
   border: 1px solid var(--line);
@@ -298,6 +300,15 @@ main {
 }
 .publication h3 { margin: 0; font-size: 1.06rem; line-height: 1.52; letter-spacing: -.017em; }
 .publication h3 sup { position: relative; top: -.05em; font-size: .65em; }
+.publication-authors {
+  min-height: 1.35rem;
+  margin: .6rem 0 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.author-me { color: var(--ink); font-weight: 760; }
 .paper-link {
   background-image: linear-gradient(var(--accent), var(--accent));
   background-position: 0 100%;
@@ -346,34 +357,39 @@ main {
 .text-link span { margin-left: .3rem; }
 footer { padding: 0 0 10px; color: var(--muted); font-size: .76rem; }
 
-@media (max-width: 1180px) {
-  .publication-list { grid-template-columns: 1fr; }
-  .publication { min-height: 0; }
-}
-
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .layout { display: block; }
   .profile {
     position: static;
     min-height: 0;
     display: grid;
-    grid-template-columns: 156px minmax(0, 1fr);
-    column-gap: 28px;
-    padding: 38px clamp(28px, 6vw, 52px);
+    grid-template-columns: 126px minmax(0, 1fr);
+    column-gap: 24px;
+    padding: 32px clamp(28px, 5vw, 48px);
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
-  .portrait-frame { grid-row: 1 / span 4; width: 156px; margin: 0; }
+  .portrait-frame { grid-row: 1 / span 4; width: 126px; margin: 0; padding: 6px; }
   .profile h1 { align-self: end; margin-bottom: 12px; }
-  .profile-details { align-self: start; }
-  .profile-links { align-self: start; margin-top: 1rem; }
+  .profile-details { align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .profile-links { align-self: start; flex-wrap: nowrap; gap: .45rem; margin-top: .85rem; }
+  .profile-links a { width: 36px; height: 36px; justify-content: center; padding: 0; border-radius: 50%; }
+  .profile-links .compact-email { display: inline-flex; }
+  .profile-links .link-label,
+  .profile-links .external-mark { display: none; }
+  .profile-links .link-logo { width: 1.08rem; height: 1.08rem; margin: 0; }
   main { padding: 0 clamp(28px, 6vw, 54px) 54px; }
 }
 
 @media (max-width: 620px) {
   body { font-size: 14px; }
-  .profile { display: block; padding: 30px 24px; }
-  .portrait-frame { width: 142px; margin-bottom: 22px; }
+  .profile { display: grid; grid-template-columns: 94px minmax(0, 1fr); column-gap: 18px; padding: 24px; }
+  .portrait-frame { grid-row: 1 / span 3; width: 94px; margin: 0; padding: 5px; }
+  .profile h1 { align-self: center; margin-bottom: .7rem; font-size: 1.28rem; }
+  .profile-details { display: none; }
+  .profile-links { align-self: start; gap: .3rem; margin-top: 0; }
+  .profile-links a { width: 32px; height: 32px; }
+  .profile-links .link-logo { width: .98rem; height: .98rem; }
   main { padding: 0 24px 42px; }
   .site-nav { gap: 1.15rem; padding: 22px 0 17px; overflow-x: auto; scrollbar-width: none; }
   .site-nav::-webkit-scrollbar { display: none; }
