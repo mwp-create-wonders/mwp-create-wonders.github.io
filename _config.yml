@@ -2,22 +2,22 @@ remote_theme: "mmistakes/minimal-mistakes@4.28.0"
 minimal_mistakes_skin: "air"
 
 locale: "en-US"
-title: "Wenpeng Mu"
+title: "Wenpeng Mu's Homepage"
 title_separator: "·"
-subtitle: "AI-Generated Content Forensics"
+subtitle:
 name: "Wenpeng Mu"
 description: "Wenpeng Mu is a Ph.D. student at Shanghai Jiao Tong University researching AI-generated content forensics and multimedia security."
 url: "https://mwp-create-wonders.github.io"
 baseurl: ""
 repository: "mwp-create-wonders/mwp-create-wonders.github.io"
-masthead_title: "Wenpeng Mu"
+masthead_title: "Wenpeng Mu's Homepage"
 breadcrumbs: false
 search: false
 
 author:
-  name: "Wenpeng Mu"
+  name: "Wenpeng Mu (穆文鹏)"
   avatar: "/assets/WenpengMu-avatar.jpg"
-  bio: "Ph.D. Student in Cyberspace Security<br>Shanghai Jiao Tong University"
+  bio: "Ph.D. Student in Cyberspace Security at Shanghai Jiao Tong University.<br><br><strong>Research Interests</strong><br>AI-generated content forensics, multimedia security, and trustworthy AI."
   location: "Shanghai, China"
   email: "wpmu@sjtu.edu.cn"
   links:
