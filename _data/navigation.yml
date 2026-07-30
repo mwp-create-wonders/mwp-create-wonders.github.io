@@ -1,0 +1,13 @@
+main:
+  - title: "About"
+    url: "/#about"
+  - title: "Research"
+    url: "/#research"
+  - title: "News"
+    url: "/#news"
+  - title: "Publications"
+    url: "/#publications"
+  - title: "Education"
+    url: "/#experience"
+  - title: "Contact"
+    url: "/#contact"

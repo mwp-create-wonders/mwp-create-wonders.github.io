@@ -1,0 +1,77 @@
+remote_theme: "mmistakes/minimal-mistakes@4.28.0"
+minimal_mistakes_skin: "air"
+
+locale: "en-US"
+title: "Wenpeng Mu"
+title_separator: "·"
+subtitle: "AI-Generated Content Forensics"
+name: "Wenpeng Mu"
+description: "Wenpeng Mu is a Ph.D. student at Shanghai Jiao Tong University researching AI-generated content forensics and multimedia security."
+url: "https://mwp-create-wonders.github.io"
+baseurl: ""
+repository: "mwp-create-wonders/mwp-create-wonders.github.io"
+masthead_title: "Wenpeng Mu"
+breadcrumbs: false
+search: false
+
+author:
+  name: "Wenpeng Mu"
+  avatar: "/assets/WenpengMu-avatar.jpg"
+  bio: "Ph.D. Student in Cyberspace Security<br>Shanghai Jiao Tong University"
+  location: "Shanghai, China"
+  email: "wpmu@sjtu.edu.cn"
+  links:
+    - label: "Email"
+      icon: "fas fa-fw fa-envelope"
+      url: "mailto:wpmu@sjtu.edu.cn"
+    - label: "Google Scholar"
+      icon: "fas fa-fw fa-graduation-cap"
+      url: "https://scholar.google.com/citations?user=4sEagR4AAAAJ&hl=en"
+    - label: "DBLP"
+      icon: "fas fa-fw fa-book"
+      url: "https://dblp.org/pid/344/2882"
+    - label: "ORCID"
+      icon: "fab fa-fw fa-orcid"
+      url: "https://orcid.org/0009-0007-3297-6576"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/mwp-create-wonders"
+
+footer:
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/mwp-create-wonders"
+    - label: "Google Scholar"
+      icon: "fas fa-fw fa-graduation-cap"
+      url: "https://scholar.google.com/citations?user=4sEagR4AAAAJ&hl=en"
+  since: "2024"
+
+include:
+  - _pages
+
+exclude:
+  - minimal-mistakes
+  - README.md
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+
+plugins:
+  - jekyll-include-cache
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+highlighter: rouge
+permalink: /:categories/:title/
+timezone: "Asia/Shanghai"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: single
+      author_profile: true

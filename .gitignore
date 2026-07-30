@@ -1,0 +1,9 @@
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+
+# Local copy of the upstream theme; the site uses the pinned remote theme.
+minimal-mistakes/

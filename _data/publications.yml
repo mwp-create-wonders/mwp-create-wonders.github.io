@@ -1,0 +1,27 @@
+- title: "MF²DA: Multi-level Feature Fusion for Robust Detection and Attribution of Universal AI-Generated Images"
+  venue: "IEEE TIFS"
+  year: "2026"
+  authors: "Wenpeng Mu, Qiang Xu, Yining Zhang, Xiao Zhang, Huiyuan Wang, Yuefan Li, Xinghao Jiang, Tanfeng Sun"
+
+- title: "Psca-NET: Integrating Physical Traces and Semantic Context for AI-Generated Image Forgery Detection and Localization"
+  venue: "IEEE ICIP"
+  year: "2026"
+  authors: "Yi Zhang, Qiang Xu, Wenpeng Mu, Jianhao Fu, Tanfeng Sun, Xinghao Jiang"
+
+- title: "Compressed-Domain Spatio-Temporal Forensics for AI-Generated Video Detection"
+  venue: "DLCV"
+  year: "2026"
+  authors: "Wenpeng Mu, Xiao Han, Haoran Cui, Qiang Xu, Zhongjie Ba, Tanfeng Sun"
+
+- title: "Advancements in AI-Generated Content Forensics: A Systematic Literature Review"
+  venue: "ACM CSUR"
+  year: "2025"
+  authors: "Qiang Xu, Wenpeng Mu, Jianing Li, Tanfeng Sun, Xinghao Jiang"
+  paper_url: "https://dl.acm.org/doi/abs/10.1145/3760526"
+
+- title: "ExDA: Towards Universal Detection and Plug-and-Play Attribution of AI-Generated Ex-Regulatory Images"
+  venue: "ACM MM"
+  year: "2025"
+  authors: "Wenpeng Mu, Zheng Li, Qiang Xu, Xinghao Jiang, Tanfeng Sun"
+  paper_url: "https://dl.acm.org/doi/abs/10.1145/3746027.3755434"
+  code_url: "https://github.com/mwp-create-wonders/ExDA"
