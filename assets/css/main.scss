@@ -138,39 +138,47 @@ a:hover {
 }
 
 .author__avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 7px;
   box-shadow: 0 5px 18px rgba(31, 52, 60, 0.08);
+  object-fit: contain;
 }
 
 .author__name {
   color: var(--ink);
-  font-size: 1rem !important;
+  font-size: 1.12rem !important;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 
-.author__bio {
+.sidebar .author__bio,
+.sidebar .author__bio p {
   color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.55;
+  font-size: 0.91rem;
+  line-height: 1.62;
 }
 
-.author__bio strong {
+.sidebar .author__bio strong {
   color: #435158;
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.author__urls {
+.sidebar .author__urls,
+.sidebar .author__urls li {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 .author__urls li {
-  margin-bottom: 0.18rem;
+  margin-bottom: 0.28rem;
   white-space: normal;
 }
 
@@ -184,6 +192,22 @@ a:hover {
 
 .author__urls .fa-fw {
   color: var(--accent);
+  width: 1.25rem;
+  margin-right: 0.12rem;
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+.author__urls-wrapper .btn {
+  font-size: 0.84rem;
+}
+
+.greedy-nav a.is-active {
+  color: var(--accent);
+}
+
+.greedy-nav .visible-links a.is-active::before {
+  transform: scaleX(1);
 }
 
 .academic-home {
@@ -514,18 +538,24 @@ a:hover {
   }
 
   .sidebar {
-    width: 215px;
-    padding-right: 1.75rem;
+    width: 250px;
+    padding-right: 2rem;
   }
 
   .page {
-    width: calc(100% - 235px);
+    width: calc(100% - 270px);
     padding-left: 1rem;
   }
 
+  .author__avatar {
+    width: 218px;
+    height: auto;
+  }
+
   .author__avatar img {
-    width: 168px;
-    max-width: 168px;
+    width: 218px;
+    max-width: 218px;
+    height: auto;
   }
 }
 
@@ -535,11 +565,20 @@ a:hover {
     padding-top: 1rem;
   }
 
-  .author__avatar img {
-    border-radius: 50%;
+  .author__avatar {
+    width: 120px;
+    height: auto;
   }
 
-  .author__bio {
+  .author__avatar img {
+    width: 112px;
+    max-width: 112px;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .sidebar .author__bio,
+  .sidebar .author__bio p {
     max-width: 32rem;
   }
 }
@@ -551,6 +590,16 @@ a:hover {
 
   .about-section h1 {
     font-size: 1.65rem;
+  }
+
+  .author__avatar {
+    width: 104px;
+    height: auto;
+  }
+
+  .author__avatar img {
+    width: 96px;
+    max-width: 96px;
   }
 
   .about-section > p {
