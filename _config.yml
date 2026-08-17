@@ -21,9 +21,6 @@ author:
   location: "Shanghai, China"
   email: "wpmu@sjtu.edu.cn"
   links:
-    - label: "Email"
-      icon: "fas fa-fw fa-envelope"
-      url: "mailto:wpmu@sjtu.edu.cn"
     - label: "Google Scholar"
       icon: "fas fa-fw fa-graduation-cap"
       url: "https://scholar.google.com/citations?user=4sEagR4AAAAJ&hl=en"
