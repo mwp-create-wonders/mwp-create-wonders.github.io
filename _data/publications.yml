@@ -3,6 +3,7 @@
   year: "2026"
   authors: "Wenpeng Mu, Qiang Xu, Yining Zhang, Xiao Zhang, Huiyuan Wang, Yuefan Li, Xinghao Jiang, Tanfeng Sun"
   paper_url: "https://ieeexplore.ieee.org/abstract/document/11653434"
+  code_url: "https://github.com/mwp-create-wonders/MF2DA"
 
 - title: "Psca-NET: Integrating Physical Traces and Semantic Context for AI-Generated Image Forgery Detection and Localization"
   venue: "IEEE ICIP"
