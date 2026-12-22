@@ -16,21 +16,26 @@ search: false
 
 author:
   name: "Wenpeng Mu (穆文鹏)"
-  avatar: "/assets/WenpengMu-avatar.jpg"
+  name_zh: "穆文鹏"
+  avatar: "/assets/WenpengMu-avatar.webp"
   bio: "Ph.D. Student in Cyberspace Security at Shanghai Jiao Tong University.<br><br><strong>Research Interests</strong><br>AI-generated content forensics, multimedia security, and trustworthy AI."
   location: "Shanghai, China"
   email: "wpmu@sjtu.edu.cn"
   links:
     - label: "Google Scholar"
+      symbol: "scholar"
       icon: "fas fa-fw fa-graduation-cap"
       url: "https://scholar.google.com/citations?user=4sEagR4AAAAJ&hl=en"
     - label: "DBLP"
+      symbol: "dblp"
       icon: "fas fa-fw fa-book"
       url: "https://dblp.org/pid/344/2882"
     - label: "ORCID"
+      symbol: "orcid"
       icon: "fab fa-fw fa-orcid"
       url: "https://orcid.org/0009-0007-3297-6576"
     - label: "GitHub"
+      symbol: "github"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/mwp-create-wonders"
 

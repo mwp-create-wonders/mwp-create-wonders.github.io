@@ -1,81 +1,63 @@
-(function () {
-  "use strict";
+(() => {
+  const toggle = document.querySelector(".news-toggle");
+  if (toggle) {
+    const list = document.getElementById(toggle.getAttribute("aria-controls"));
+    const olderItems = Array.from(list.children).slice(Number(toggle.dataset.limit));
 
-  const navLinks = Array.from(
-    document.querySelectorAll('.greedy-nav a[href*="#"]')
-  );
+    function showAll(expanded) {
+      toggle.setAttribute("aria-expanded", String(expanded));
+      olderItems.forEach((item) => { item.hidden = !expanded; });
+    }
 
-  if (!navLinks.length) return;
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  const sections = navLinks
-    .map((link) => {
-      const linkUrl = new URL(link.href, window.location.href);
-      const id = decodeURIComponent(linkUrl.hash.slice(1));
-      const section = id ? document.getElementById(id) : null;
-      return section ? { link, section } : null;
-    })
-    .filter(Boolean);
-
-  function setActiveLink(activeLink) {
-    sections.forEach(({ link }) => {
-      const active = link === activeLink;
-      link.classList.toggle("is-active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+    showAll(false);
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      showAll(toggle.getAttribute("aria-expanded") !== "true");
     });
   }
 
-  sections.forEach(({ link, section }) => {
-    link.addEventListener("click", (event) => {
-      const linkUrl = new URL(link.href, window.location.href);
-      const samePage =
-        linkUrl.origin === window.location.origin &&
-        linkUrl.pathname.replace(/\/$/, "") ===
-          window.location.pathname.replace(/\/$/, "");
+  const nav = document.querySelector(".masthead nav");
+  if (!nav) return;
+  const entries = Array.from(nav.querySelectorAll("a"), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))
+  })).filter(entry => entry.section);
+  if (!entries.length) return;
+  let current;
+  let target = entries.find(entry => entry.link.hash === location.hash);
 
-      if (!samePage) return;
+  function updateNavigation() {
+    const marker = nav.getBoundingClientRect().bottom + 40;
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    let active = entries[0];
+    for (const entry of entries) {
+      if (entry.section.getBoundingClientRect().top <= marker) active = entry;
+    }
+    // The last two sections can share the same final scroll position.
+    if (atBottom && (window.scrollY > 0 || target)) {
+      active = target && target.section.getBoundingClientRect().top > 0
+        ? target : entries[entries.length - 1];
+    }
+    if (current === active) return;
+    if (current) current.link.removeAttribute("aria-current");
+    active.link.setAttribute("aria-current", "location");
+    current = active;
+  }
 
+  entries.forEach(entry => {
+    entry.link.addEventListener("click", event => {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
       event.preventDefault();
-      section.scrollIntoView({
-        behavior: reduceMotion.matches ? "auto" : "smooth",
-        block: "start",
-      });
-      setActiveLink(link);
-
-      // Keep the clean homepage URL instead of adding #about, #news, etc.
-      if (window.location.hash) {
-        window.history.replaceState(
-          null,
-          "",
-          window.location.pathname + window.location.search
-        );
-      }
+      target = entry;
+      entry.section.tabIndex = -1;
+      entry.section.focus({ preventScroll: true });
+      entry.section.scrollIntoView();
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      updateNavigation();
     });
   });
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (!visible) return;
-        const match = sections.find(
-          ({ section }) => section === visible.target
-        );
-        if (match) setActiveLink(match.link);
-      },
-      {
-        rootMargin: "-18% 0px -68% 0px",
-        threshold: [0, 0.1, 0.35],
-      }
-    );
-
-    sections.forEach(({ section }) => observer.observe(section));
-  }
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  updateNavigation();
 })();
