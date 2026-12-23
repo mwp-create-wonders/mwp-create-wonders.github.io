@@ -1,3 +1,9 @@
+- title: "RED: Reconstruction Evolution Dynamics for Generalizable AI-Generated Image Detection"
+  venue: "ICLR"
+  year: "2027"
+  authors: "Wenpeng Mu, Junshan Jin, Tanfeng Sun, Xinghao Jiang, Qiang Xu"
+  paper_url: "https://arxiv.org/abs/2609.36822"
+
 - title: "MF²DA: Multi-level Feature Fusion for Robust Detection and Attribution of Universal AI-Generated Images"
   venue: "IEEE TIFS"
   year: "2026"
